@@ -21,6 +21,11 @@ const imageUrls = [
   "/images/mysql.webp",
   "/images/typescript.webp",
   "/images/javascript.webp",
+  "/images/rails.png",
+  "/images/ruby.png",
+  "/images/figma.png",
+  "/images/postgresql.png",
+  "/images/github.png"
 ];
 const textures = imageUrls.map((url) => textureLoader.load(url));
 
