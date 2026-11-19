@@ -1,14 +1,29 @@
 import { useState, useCallback } from "react";
 import "./styles/Work.css";
 import WorkImage from "./WorkImage";
-import { MdArrowBack, MdArrowForward } from "react-icons/md";
+import { MdArrowBack, MdArrowForward, MdArrowOutward } from "react-icons/md";
 
-const projects = [
+interface Project {
+  title: string;
+  category: string;
+  tools: string;
+  image: string;
+  link?: string;
+}
+
+const projects: Project[] = [
   {
     title: "E-Commerce Web Application",
     category: "Full Stack Application",
     tools: "Ruby on Rails, PostgreSQL, Devise",
     image: "/images/radix.png",
+  },
+  {
+    title: "ProtFolio - ATS Resume Builder",
+    category: "Web Application",
+    tools: "React, TypeScript, Dexie.js, PDF.js, Tailwind CSS",
+    image: "/images/resume-builder.png",
+    link: "https://resume-builder-36zd.vercel.app/",
   },
 ];
 
@@ -80,7 +95,22 @@ const Work = () => {
                         <h3>0{index + 1}</h3>
                       </div>
                       <div className="carousel-details">
-                        <h4>{project.title}</h4>
+                        {project.link ? (
+                          <a
+                            href={project.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="carousel-title-link"
+                            data-cursor="disable"
+                          >
+                            <h4>
+                              {project.title}{" "}
+                              <MdArrowOutward className="carousel-title-icon" />
+                            </h4>
+                          </a>
+                        ) : (
+                          <h4>{project.title}</h4>
+                        )}
                         <p className="carousel-category">
                           {project.category}
                         </p>
@@ -88,10 +118,26 @@ const Work = () => {
                           <span className="tools-label">Tools & Features</span>
                           <p>{project.tools}</p>
                         </div>
+                        {project.link && (
+                          <a
+                            href={project.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="carousel-live-link"
+                            data-cursor="disable"
+                          >
+                            <span>Live Demo</span>
+                            <MdArrowOutward />
+                          </a>
+                        )}
                       </div>
                     </div>
                     <div className="carousel-image-wrapper">
-                      <WorkImage image={project.image} alt={project.title} />
+                      <WorkImage
+                        image={project.image}
+                        alt={project.title}
+                        link={project.link}
+                      />
                     </div>
                   </div>
                 </div>

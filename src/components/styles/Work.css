@@ -81,6 +81,69 @@
   margin: 0;
 }
 
+.carousel-title-link {
+  text-decoration: none;
+  color: inherit;
+  display: inline-block;
+  width: fit-content;
+  transition: color 0.3s ease;
+}
+
+.carousel-title-link:hover h4 {
+  color: var(--accentColor);
+}
+
+.carousel-title-link h4 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carousel-title-icon {
+  font-size: 22px;
+  opacity: 0.7;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.carousel-title-link:hover .carousel-title-icon {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+.carousel-live-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accentColor);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  width: fit-content;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: rgba(94, 234, 212, 0.08);
+  border: 1px solid rgba(94, 234, 212, 0.25);
+}
+
+.carousel-live-link:hover {
+  background: rgba(94, 234, 212, 0.18);
+  border-color: var(--accentColor);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(94, 234, 212, 0.2);
+}
+
+.carousel-live-link svg {
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.carousel-live-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
 .carousel-category {
   font-weight: 200;
   color: #adacac;
