@@ -16,6 +16,10 @@ const Contact = () => {
             </p>
             <h4>Phone</h4>
             <p>
+              <a href="tel:+971502049344" data-cursor="disable">
+                +971 502049344
+              </a>
+              <br />
               <a href="tel:+919966567791" data-cursor="disable">
                 +91 9966567791
               </a>
